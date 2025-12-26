@@ -1,83 +1,150 @@
-🗣️ Vani_AI – Real-Time Indian Language Translator 🇮🇳
-Vani_AI is an AI-powered real-time speech-to-speech translation system designed to eliminate language barriers within India. With support for multiple Indian languages, it aims to promote inclusive communication across diverse linguistic regions in the country.
 
-📌 Why Vani_AI?
-India is a land of rich linguistic diversity, where language differences often create communication gaps. Vani_AI empowers people from different parts of India to speak, understand, and connect, regardless of their native tongue.
+# Vani_AI — Real-Time Indian Language Speech Translator
 
-🚀 Features
-🎙️ Real-Time Speech Input
+Vani_AI is a real-time speech-to-speech translation system designed for Indian languages. The system captures live audio input, converts speech to text, translates it into a target Indian language, and synthesizes speech output with low end-to-end latency.
 
-🌐 Speech-to-Speech Translation Across Indian Languages
+The project focuses on building a practical, API-driven pipeline for multilingual communication rather than a research-grade translation model.
 
-📊 95%+ Translation Accuracy
+---
 
-🗨️ Smooth Audio Output in Target Language
+## Problem Statement
 
-⏱️ Low Latency (< 2 seconds)
+India’s linguistic diversity often creates communication barriers in public services, travel, and everyday interactions. Vani_AI aims to reduce this gap by enabling real-time spoken conversations across multiple Indian languages using cloud-based speech and translation services.
 
-🧠 How It Works
-User speaks in their native language (e.g., Hindi)
+---
 
-Speech is converted to text using Google Speech-to-Text API
+## Key Features
 
-Text is translated into the target language using Google Translate API
+* Real-time speech input from the browser
+* Speech-to-speech translation across multiple Indian languages
+* Low latency response suitable for conversational use
+* Clear audio output in the target language
+* Modular architecture separating frontend and backend concerns
 
-Translated text is converted back to speech using Text-to-Speech (TTS) API
+---
 
-Output is played in real time to the user
+## Supported Languages
 
-🛠️ Tech Stack
-Component	Technology Used
-Frontend	React / HTML / CSS
-Backend	Node.js / Flask
-Translation	Google Cloud Translate API
-Speech APIs	Google Speech-to-Text & Text-to-Speech
-Languages Supported	Hindi, Tamil, Telugu, Bengali, Marathi, Punjabi, Urdu, and more
+Hindi, Tamil, Telugu, Bengali, Marathi, Punjabi, Urdu, and other commonly spoken Indian languages supported by Google Translation APIs.
 
-🧪 Metrics
-✅ 95%+ Translation Accuracy
+---
 
-🕑 < 2s Response Time
+## System Architecture
 
-🌍 12+ Indian Languages Supported
+### Frontend (React)
 
-📦 Setup Instructions
-1. Clone the Repository
-bash
-Copy
-Edit
-git clone https://github.com/yourusername/vani_ai.git
+* Captures audio input using browser audio APIs
+* Sends audio data to the backend for processing
+* Receives synthesized speech and plays it in real time
+
+### Backend (Flask)
+
+* Handles audio preprocessing and request orchestration
+* Converts speech to text using Google Speech-to-Text API
+* Translates text using Google Cloud Translate API
+* Converts translated text to speech using Text-to-Speech API
+* Sends synthesized audio back to the frontend
+
+---
+
+## Technology Stack
+
+| Layer          | Technology                 |
+| -------------- | -------------------------- |
+| Frontend       | React, HTML, CSS           |
+| Backend        | Flask (Python)             |
+| Speech-to-Text | Google Speech-to-Text API  |
+| Translation    | Google Cloud Translate API |
+| Text-to-Speech | Google Text-to-Speech API  |
+
+---
+
+## Performance Notes
+
+* Average end-to-end latency observed during testing: **~1.5–2 seconds**
+* Performance depends on network conditions and Google API response times
+* Translation quality is suitable for common conversational phrases
+
+---
+
+## Limitations
+
+* Accuracy may decrease in noisy environments or with strong accents
+* Dependent on third-party cloud APIs and their rate limits
+* Not optimized for long, continuous conversations
+* Requires valid Google Cloud credentials
+
+---
+
+## Setup Instructions
+
+### Prerequisites
+
+* Node.js
+* Python 3.8+
+* Google Cloud API keys for Speech-to-Text, Translate, and Text-to-Speech
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/himanshi-0908/vani_ai.git
 cd vani_ai
-2. Install Dependencies
-bash
-Copy
-Edit
-npm install
-# or for backend:
-pip install -r requirements.txt
-3. Add Google API Keys
-Create a .env file and add your Google API keys:
+```
 
-ini
-Copy
-Edit
+### Frontend Setup
+
+```bash
+npm install
+npm start
+```
+
+### Backend Setup
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+### Environment Variables
+
+Create a `.env` file and add:
+
+```ini
 GOOGLE_TRANSLATE_API_KEY=your_key_here
 GOOGLE_SPEECH_API_KEY=your_key_here
-4. Run the Application
-bash
-Copy
-Edit
-npm start
-# or for Flask:
-python app.py
-🤝 Contributing
-Feel free to fork the project, raise issues, or submit pull requests. Contributions are welcome to help expand language support and improve accuracy!
+```
 
-🧾 License
-MIT License – free to use, modify, and distribute.
+---
 
-👤 Author
-Himanshi Rana
-🌐 LinkedIn
-📧 himanshiabesit@gmail.com
+## Future Improvements
+
+* Streaming audio support using WebSockets
+* Better handling of long-form conversations
+* Accent adaptation and noise filtering
+* UI improvements and accessibility enhancements
+
+
+
+## Contributing
+
+Contributions are welcome.
+You can fork the repository, raise issues, or submit pull requests to improve language coverage, performance, or usability.
+
+
+
+## License
+
+MIT License
+
+
+
+## Author
+
+**Himanshi Rana**
+
+* GitHub: [https://github.com/himanshi-0908](https://github.com/himanshi-0908)
+* LinkedIn: *(add your LinkedIn link here)*
+
+
+
 
